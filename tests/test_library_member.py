@@ -52,3 +52,39 @@ def test_return_book_not_borrowed_raises(member: LibraryMember, book: Book) -> N
 
 def test_calculator_without_books_is_zero(member: LibraryMember) -> None:
     assert member.calculator() == 0
+
+
+@pytest.mark.parametrize(
+    "email",
+    [
+        "ada@example.com",
+        "jean.dupont@univ-tlse2.fr",
+        "first_last+tag@mail.example.co.uk",
+        "x@a.io",
+    ],
+)
+def test_valid_emails(email: str) -> None:
+    assert LibraryMember.is_valid_email(email)
+
+
+@pytest.mark.parametrize(
+    "email",
+    [
+        "",
+        "plainaddress",
+        "@example.com",
+        "ada@",
+        "ada@example",
+        "ada@@example.com",
+        "ada@-example.com",
+        "ada@example-.com",
+        "ada@example..com",
+        "ada@.example.com",
+        "ada@example.c",
+        "ada@example.c0m",
+        "ada lovelace@example.com",
+        "ada@" + "a" * 64 + ".com",
+    ],
+)
+def test_invalid_emails(email: str) -> None:
+    assert not LibraryMember.is_valid_email(email)
